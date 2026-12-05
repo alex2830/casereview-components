@@ -1,3 +1,4 @@
+.case,.case *,.case *::before,.case *::after{box-sizing:border-box}
 /* CaseReview — dispute case-file pattern: evidence · thread · decision.
    The decision panel comes AFTER the evidence, and stays visible. */
 :root{
