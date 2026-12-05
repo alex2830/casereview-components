@@ -1,0 +1,47 @@
+/* CaseReview — dispute case-file pattern: evidence · thread · decision.
+   The decision panel comes AFTER the evidence, and stays visible. */
+:root{
+  --cr-ink:#17242f; --cr-text:#3c4754; --cr-muted:#75808d; --cr-line:#dde3e9;
+  --cr-soft:#f2f5f8; --cr-surface:#fff; --cr-acc:#1d6fb8; --cr-acc-d:#155a94;
+  --cr-good:#1e9e62; --cr-warn:#b7791f; --cr-bad:#c0392b;
+  --cr-font:"Roboto",system-ui,sans-serif; --cr-r:12px;
+  --cr-sh:0 1px 2px rgba(11,34,57,.06),0 4px 14px rgba(11,34,57,.07);
+}
+.case{font-family:var(--cr-font);color:var(--cr-text);background:var(--cr-surface);
+  border:1px solid var(--cr-line);border-radius:var(--cr-r);box-shadow:var(--cr-sh);overflow:hidden}
+.case__head{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding:18px 24px;border-bottom:1px solid var(--cr-line);background:var(--cr-soft)}
+.case__head h2{margin:0;color:var(--cr-ink);font-size:1.2rem}
+.case__head .meta{font-size:.88rem;color:var(--cr-muted)}
+.case__head .amount{margin-left:auto;font-size:1.15rem;font-weight:700;color:var(--cr-ink)}
+.status{font-size:.75rem;font-weight:700;border-radius:999px;padding:4px 12px;background:#fdf3e0;color:var(--cr-warn)}
+.status.decided{background:#e5f5ec;color:var(--cr-good)}
+.case__grid{display:grid;grid-template-columns:1.5fr 1fr;gap:0}
+@media(max-width:860px){.case__grid{grid-template-columns:1fr}}
+.case__main{padding:22px 24px;border-right:1px solid var(--cr-line)}
+@media(max-width:860px){.case__main{border-right:none;border-bottom:1px solid var(--cr-line)}}
+.case__side{padding:22px 24px;background:#fbfcfe}
+.case h3{margin:0 0 12px;font-size:.8rem;text-transform:uppercase;letter-spacing:.09em;color:var(--cr-muted)}
+.ev-table{width:100%;border-collapse:collapse;font-size:.9rem;margin-bottom:22px}
+.ev-table th{text-align:left;padding:8px 10px;color:var(--cr-ink);border-bottom:2px solid var(--cr-line)}
+.ev-table td{padding:8px 10px;border-bottom:1px solid var(--cr-line)}
+.ev-table .num{text-align:right;font-variant-numeric:tabular-nums}
+.doc{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--cr-line);font-size:.92rem}
+.doc:last-child{border-bottom:none}
+.doc i{width:30px;height:34px;border:1px solid var(--cr-line);border-radius:5px;display:grid;place-items:center;font-style:normal;font-size:.62rem;font-weight:700;color:var(--cr-acc);background:#fff;flex:none}
+.thread{display:flex;flex-direction:column;gap:14px;margin-bottom:8px}
+.msg{border:1px solid var(--cr-line);border-radius:10px;padding:12px 14px;background:#fff}
+.msg.vendor{border-left:4px solid var(--cr-warn)}
+.msg.reviewer{border-left:4px solid var(--cr-acc)}
+.msg.system{border-left:4px solid var(--cr-good);background:#f4faf6}
+.msg .who{font-size:.78rem;color:var(--cr-muted);margin-bottom:4px}
+.msg p{margin:0;font-size:.93rem}
+.decision label{display:block;font-size:.85rem;font-weight:500;color:var(--cr-ink);margin:14px 0 6px}
+.decision label:first-of-type{margin-top:0}
+.radio-row{display:flex;flex-direction:column;gap:8px}
+.radio-row label{font-weight:400;display:flex;gap:9px;align-items:center;margin:0;font-size:.95rem;color:var(--cr-text)}
+.radio-row input{accent-color:var(--cr-acc);width:16px;height:16px}
+.decision input[type=number],.decision textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--cr-line);border-radius:8px;background:#fff;color:var(--cr-text)}
+.decision textarea{resize:vertical;min-height:74px}
+.decision button{width:100%;margin-top:18px;font:inherit;font-weight:600;padding:12px;border:none;border-radius:9px;background:var(--cr-acc);color:#fff;cursor:pointer}
+.decision button:hover{background:var(--cr-acc-d)}
+.decision .fine-print{font-size:.78rem;color:var(--cr-muted);margin-top:10px}

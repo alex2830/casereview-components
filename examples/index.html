@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CaseReview — Vendor Compliance Dispute · Live Demo</title>
+<meta name="description" content="Live demo of the CaseReview pattern: a vendor fine dispute with PO evidence, the rebuttal thread, and a decision panel that records outcome and rationale. Sample data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../components/casereview.css">
+<style>
+body{margin:0;font-family:"Roboto",system-ui,sans-serif;background:#f2f5f8;color:#3c4754}
+.wrap{max-width:1020px;margin:0 auto;padding:30px 20px 60px}
+h1{color:#17242f;font-size:1.5rem;margin:0 0 4px}
+.sub{color:#75808d;margin:0 0 22px;max-width:720px}
+.sample{display:inline-block;background:#fdf3e0;color:#b7791f;font-size:.75rem;font-weight:600;border-radius:999px;padding:3px 11px;margin-left:8px;vertical-align:middle}
+footer{color:#75808d;font-size:.85rem;margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Fine Dispute — Case Review <span class="sample">Sample data — pattern rebuilt from the original compliance workflow</span></h1>
+  <p class="sub">Evidence first, arguments second, decision last — and the decision, once made, becomes part of the record. Try it: pick an outcome in the panel, write a rationale, and submit.</p>
+
+  <div class="case" id="case">
+    <div class="case__head">
+      <h2>Fine #F-2214</h2>
+      <span class="meta">Vendor: Acme Home Goods Inc. · PO 88-10482 · Late shipment, 6 days</span>
+      <span class="status" data-status>Under review</span>
+      <span class="amount" data-amount-out>$1,250</span>
+    </div>
+    <div class="case__grid">
+      <div class="case__main">
+        <h3>Evidence — PO lines</h3>
+        <table class="ev-table">
+          <thead><tr><th>Line</th><th>Item</th><th>Promised</th><th>Received</th><th class="num">Fine</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Garden hose reel, 100 ft</td><td>Mar 4</td><td>Mar 10</td><td class="num">$500</td></tr>
+            <tr><td>2</td><td>Patio storage box</td><td>Mar 4</td><td>Mar 10</td><td class="num">$450</td></tr>
+            <tr><td>3</td><td>LED work light, 2-pack</td><td>Mar 4</td><td>Mar 9</td><td class="num">$300</td></tr>
+          </tbody>
+        </table>
+        <h3>Documents</h3>
+        <div class="doc"><i>PDF</i> Bill of lading — carrier copy, signed Mar 3</div>
+        <div class="doc"><i>PDF</i> Carrier delay notice — regional weather event</div>
+        <div class="doc"><i>IMG</i> Receiving dock photo log — Mar 10, 07:42</div>
+
+        <h3 style="margin-top:24px">Rebuttal thread</h3>
+        <div class="thread" data-thread>
+          <div class="msg vendor"><div class="who">Vendor · Acme Home Goods · Mar 12</div>
+            <p>We dispute lines 1–3. The shipment left our dock on time (bill of lading attached); the delay was the carrier's, caused by the regional storm. We ask that the fine be dismissed in full.</p></div>
+          <div class="msg reviewer"><div class="who">Reviewer · Vendor Compliance · Mar 13</div>
+            <p>Carrier notice confirms the storm window covers lines 2 and 3. Line 1 was already one day late at carrier pickup. Reviewing settlement options.</p></div>
+        </div>
+      </div>
+      <div class="case__side">
+        <form class="decision" data-decision>
+          <h3>Decision</h3>
+          <label>Outcome</label>
+          <div class="radio-row">
+            <label><input type="radio" name="outcome" value="uphold"> Uphold the fine in full</label>
+            <label><input type="radio" name="outcome" value="reduce" checked> Reduce to a settlement</label>
+            <label><input type="radio" name="outcome" value="dismiss"> Dismiss the fine</label>
+          </div>
+          <label for="amount">Settlement amount ($)</label>
+          <input id="amount" type="number" name="amount" value="300" min="0" step="50">
+          <label for="why">Rationale (becomes part of the record)</label>
+          <textarea id="why" name="rationale" placeholder="State the reason in plain words…">Carrier storm delay verified for lines 2–3; line 1 was late at pickup, so a reduced settlement applies to that line only.</textarea>
+          <button type="submit">Record decision</button>
+          <p class="fine-print">The decision is appended to the thread with your name and timestamp — the vendor sees the same record you do.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <footer>CaseReview — a dispute case-file component by Alex Burdier. Rebuilt from the Vendor Compliance workflow of an internal enterprise platform; all data on this page is sample data.</footer>
+</div>
+<script src="../components/casereview.js"></script>
+<script>CaseReview.CaseReview(document.getElementById('case'));</script>
+</body>
+</html>
