@@ -21,7 +21,8 @@
 @media(max-width:860px){.case__main{border-right:none;border-bottom:1px solid var(--cr-line)}}
 .case__side{padding:22px 24px;background:#fbfcfe}
 .case h3{margin:0 0 12px;font-size:.8rem;text-transform:uppercase;letter-spacing:.09em;color:var(--cr-muted)}
-.ev-table{width:100%;border-collapse:collapse;font-size:.9rem;margin-bottom:22px}
+.cr-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-bottom:22px}
+.ev-table{width:100%;min-width:560px;border-collapse:collapse;font-size:.9rem}
 .ev-table th{text-align:left;padding:8px 10px;color:var(--cr-ink);border-bottom:2px solid var(--cr-line)}
 .ev-table td{padding:8px 10px;border-bottom:1px solid var(--cr-line)}
 .ev-table .num{text-align:right;font-variant-numeric:tabular-nums}
