@@ -47,3 +47,11 @@
 .decision button{width:100%;margin-top:18px;font:inherit;font-weight:600;padding:12px;border:none;border-radius:9px;background:var(--cr-acc);color:#fff;cursor:pointer}
 .decision button:hover{background:var(--cr-acc-d)}
 .decision .fine-print{font-size:.78rem;color:var(--cr-muted);margin-top:10px}
+@media(max-width:640px){
+  .ev-table{min-width:0;font-size:.82rem}
+  .ev-table th,.ev-table td{padding:7px 6px}
+  .ev-table th:nth-child(1),.ev-table td:nth-child(1),
+  .ev-table th:nth-child(3),.ev-table td:nth-child(3),
+  .ev-table th:nth-child(4),.ev-table td:nth-child(4),
+  .ev-table th:nth-child(5),.ev-table td:nth-child(5){white-space:nowrap}
+}
